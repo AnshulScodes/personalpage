@@ -1,0 +1,40 @@
+# Instructions
+
+During you interaction with the user, if you find anything reusable in this project (e.g. version of a library, model name), especially about a fix to a mistake you made or a correction you received, you should take note in the `Lessons` section in the `.cursorrules` file so you will not make the same mistake again.
+
+You should also use the `.cursorrules` file as a scratchpad to organize your thoughts. Especially when you receive a new task, you should first review the content of the scratchpad, clear old different task if necessary, first explain the task, and plan the steps you need to take to complete the task. You can use todo markers to indicate the progress, e.g.
+[X] Task 1
+[ ] Task 2
+
+Also update the progress of the task in the Scratchpad when you finish a subtask.
+Especially when you finished a milestone, it will help to improve your depth of task accomplishment to use the scratchpad to reflect and plan.
+The goal is to help you maintain a big picture as well as the progress of the task. Always refer to the Scratchpad when you plan the next step.
+
+# Lessons
+
+## User Specified Lessons
+
+- You have a python venv in ./venv. Use it.
+- Include info useful for debugging in the program output.
+- Read the file before you try to edit it.
+- Due to Cursor's limit, when you use `git` and `gh` and need to submit a multiline commit message, first write the message in a file, and then use `git commit -F <filename>` or similar command to commit. And then remove the file. Include "[Cursor] " in the commit message and PR title.
+
+## Cursor learned
+
+- For personal website starters, Vite + React + Tailwind is a clean deploy-ready baseline for Vercel.
+- Use `react-router-dom` with a trailing-slash redirect guard when routes must always end in `/`.
+- If the home screen must stay image-only, put motion on a wrapper (e.g. `.stand-card-float`) so flip (`rotateY`) and float (`translate`/`rotate`) do not fight the same element.
+- Dimming sibling cards should use the same `transition` on `opacity` and `filter` as the dimmed state so focus shifts feel smooth, not instant.
+- For “floating” tarot cards, animate **both** `translateY` and `rotate` at rest/peak so motion reads as rock + drift, not only bobbing.
+
+# Scratchpad
+
+Task: Build a JoJo-inspired portfolio with root tarot card selector and route pages.
+
+[x] Review current React + Tailwind starter files
+[x] Add routing and trailing-slash paths for 4 Stand pages
+[x] Implement root floating tarot card selection experience
+[x] Implement themed inner pages (Projects/Resume/About/Contact)
+[x] Validate build and interactions
+[x] Refine home: portrait tarot ratio, stock imagery, space background, float+rotation, smooth dim
+[x] Match reference layout: single centered row, smaller cards, gentler float rotation

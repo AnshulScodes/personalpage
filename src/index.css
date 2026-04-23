@@ -1,0 +1,311 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+    sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #020204;
+  color: #f5f5f5;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ——— Landing: deep space (no colored blobs) ——— */
+.landing-screen {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #010108;
+}
+
+.space-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.space-layer--deep {
+  background: radial-gradient(ellipse 120% 80% at 50% 100%, #0a0a12 0%, #010108 45%, #000000 100%);
+}
+
+.space-layer--stars {
+  opacity: 0.55;
+  background-image:
+    radial-gradient(1px 1px at 8% 12%, rgba(255, 255, 255, 0.42), transparent),
+    radial-gradient(1px 1px at 22% 38%, rgba(255, 255, 255, 0.28), transparent),
+    radial-gradient(1px 1px at 41% 9%, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(1px 1px at 55% 52%, rgba(255, 255, 255, 0.22), transparent),
+    radial-gradient(1px 1px at 71% 18%, rgba(255, 255, 255, 0.38), transparent),
+    radial-gradient(1px 1px at 88% 44%, rgba(255, 255, 255, 0.26), transparent),
+    radial-gradient(1px 1px at 15% 72%, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 33% 91%, rgba(255, 255, 255, 0.32), transparent),
+    radial-gradient(1px 1px at 62% 78%, rgba(255, 255, 255, 0.18), transparent),
+    radial-gradient(1px 1px at 79% 63%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1px 1px at 94% 88%, rgba(255, 255, 255, 0.24), transparent),
+    radial-gradient(1px 1px at 5% 48%, rgba(255, 255, 255, 0.16), transparent),
+    radial-gradient(1px 1px at 48% 31%, rgba(255, 255, 255, 0.34), transparent),
+    radial-gradient(1.2px 1.2px at 27% 61%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1px 1px at 91% 11%, rgba(255, 255, 255, 0.2), transparent);
+  animation: starTwinkle 14s ease-in-out infinite alternate;
+}
+
+.space-layer--dust {
+  opacity: 0.12;
+  background-image: radial-gradient(0.5px 0.5px at 50% 50%, rgba(255, 255, 255, 0.35), transparent);
+  background-size: 3px 3px;
+  mix-blend-mode: screen;
+  animation: dustDrift 80s linear infinite;
+}
+
+.landing-content {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2.5rem);
+}
+
+/* One centered row (~40–45% viewport total), portrait tarot ratio, gap ≈ ⅓ card width */
+.stand-grid {
+  --card-w: clamp(76px, 8.75vw, 148px);
+  --card-gap: calc(var(--card-w) * 0.34);
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--card-gap);
+  width: 100%;
+  max-width: min(96vw, calc(var(--card-w) * 4 + var(--card-gap) * 3 + 2rem));
+  margin-inline: auto;
+  perspective: 2000px;
+}
+
+.stand-card-slot {
+  width: var(--card-w);
+  flex: 0 0 var(--card-w);
+  display: flex;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+/* Static Z-tilt like reference (Magician / Justice / Hanged / Chariot) */
+.stand-card-slot--a {
+  --base-rot: -5deg;
+}
+
+.stand-card-slot--b {
+  --base-rot: 3deg;
+}
+
+.stand-card-slot--c {
+  --base-rot: -4deg;
+}
+
+.stand-card-slot--d {
+  --base-rot: 5deg;
+}
+
+.stand-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 909 / 1293;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border-radius: 0.45rem;
+  transform-origin: center center;
+  transform: scale(1);
+  opacity: 1;
+  filter: blur(0) brightness(1);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stand-card.is-dimmed {
+  opacity: 0.38;
+  filter: blur(2px) brightness(0.48);
+}
+
+.stand-card.is-active {
+  transform: scale(1.06);
+  z-index: 10;
+  opacity: 1;
+  filter: blur(0) brightness(1);
+}
+
+.stand-card-float {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation: standFloat 5.8s ease-in-out infinite;
+}
+
+.stand-card-slot--a .stand-card-float {
+  animation-delay: -0.35s;
+}
+
+.stand-card-slot--b .stand-card-float {
+  animation-delay: -1.25s;
+}
+
+.stand-card-slot--c .stand-card-float {
+  animation-delay: -2.1s;
+}
+
+.stand-card-slot--d .stand-card-float {
+  animation-delay: -0.85s;
+}
+
+.stand-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stand-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backface-visibility: hidden;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.85),
+    0 12px 28px rgba(0, 0, 0, 0.72);
+}
+
+.stand-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  background: linear-gradient(125deg, transparent 35%, rgba(255, 255, 255, 0.08) 50%, transparent 65%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.stand-face-front {
+  background: #050508;
+}
+
+.stand-face-back {
+  transform: rotateY(180deg);
+  background: #020204;
+}
+
+.stand-cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.stand-cover-img--back {
+  filter: saturate(0.85) brightness(0.42) contrast(1.15);
+}
+
+.stand-card.is-active .stand-card-inner,
+.stand-card:focus-visible .stand-card-inner {
+  transform: rotateY(180deg);
+}
+
+.stand-card.is-active .stand-face,
+.stand-card:focus-visible .stand-face {
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.9),
+    0 0 28px color-mix(in srgb, var(--stand-color), transparent 55%),
+    0 0 72px color-mix(in srgb, var(--stand-color), transparent 78%),
+    0 16px 36px rgba(0, 0, 0, 0.78);
+}
+
+.transition-flash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.88) 0%, rgba(245, 245, 245, 0.25) 46%, transparent 100%);
+  transition: opacity 350ms ease;
+  z-index: 80;
+}
+
+.transition-flash.is-on {
+  opacity: 1;
+}
+
+.inner-page-overlay {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(100deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 11px);
+  pointer-events: none;
+}
+
+/* Float: Y drift + clear Z rotation swing (rocks around --base-rot) */
+@keyframes standFloat {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(calc(var(--base-rot, 0deg) - 1.15deg));
+  }
+
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(calc(var(--base-rot, 0deg) + 1.35deg));
+  }
+}
+
+@keyframes starTwinkle {
+  0% {
+    opacity: 0.42;
+    filter: brightness(0.95);
+  }
+
+  100% {
+    opacity: 0.62;
+    filter: brightness(1.08);
+  }
+}
+
+@keyframes dustDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-3%, -2%, 0);
+  }
+}
+
+@media (max-width: 560px) {
+  .stand-grid {
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    max-width: min(92vw, calc(var(--card-w) * 2 + var(--card-gap) + 1rem));
+    row-gap: calc(var(--card-w) * 0.38);
+    --card-w: clamp(72px, 20vw, 118px);
+  }
+}
